@@ -9,7 +9,7 @@ Clone dentro da pasta do mod (a que tem o `Android.mk`) e rode o `setup.bat`:
 ```
 meu-mod/
   Android.mk
-  modcompile-scripts/   <- este repositorio
+  mod-compile-scripts/  <- este repositorio (o nome da pasta precisa ser este)
 ```
 
 O setup coloca na pasta do mod:
@@ -24,10 +24,26 @@ O setup coloca na pasta do mod:
 
 ## Usar
 
-- `build and move.ps1`: compila e envia o que estiver em `files to move.txt`. So envia o que mudou.
+- `build and move.ps1`: compila e envia o que estiver em `files to move.txt`. Ele so chama o `build-and-move.ps1` deste repositorio, entao para atualizar os scripts basta um `git pull` aqui.
 - `generate commands.ps1`: gera o `compile_commands.json`.
 - `GAME_FOLDER/`: espelha a pasta do jogo. A linha `GAME_FOLDER/mods > mods` da lista envia esses arquivos.
 - `.env` (opcional): variaveis para o build, uma `NOME=valor` por linha.
+
+## files to move.txt
+
+```
+[move]
+libs/arm64-v8a/libSEUMOD_64.so > mods/libSEUMOD_64.so
+GAME_FOLDER/mods > mods
+
+[dont_override]
+SEUMOD/vehicles
+```
+
+- `[move]`: `origem (no projeto) > destino (na pasta do jogo)`. So envia o que mudou desde o ultimo envio. Linhas antes de qualquer secao tambem valem como `[move]`.
+- `[dont_override]`: pastas ou arquivos do celular que nao podem ser sobrescritos. O arquivo so e enviado se ainda nao existir la. Pode ser um trecho do caminho (`SEUMOD/vehicles`) ou o caminho completo (`mods/data/SEUMOD/vehicles`).
+
+O envio fica em `move-files.ps1`.
 
 Requisitos: Android NDK e `adb` no PATH.
 
